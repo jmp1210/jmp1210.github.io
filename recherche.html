@@ -293,17 +293,6 @@ footer {
   footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
 }
 
-.profil-recherche { display:grid; grid-template-columns: 2fr 3fr; gap:2.2rem; align-items:center; margin-bottom:2.2rem; }
-.profil-recherche h1 { font:600 clamp(1.75rem,3vw,2.25rem)/1.1 'EB Garamond',Georgia,serif; }
-.profil-recherche p { margin-top:.55rem; font-size:1.12rem; line-height:1.3; }
-.profil-recherche .affiliation { font:400 .84rem/1.65 'Inter',sans-serif; color:#c2cedb; }
-.profil-recherche ul { list-style:none; padding-left:1.65rem; border-left:2px solid var(--bleu-vif); font-size:1.08rem; line-height:1.4; }
-.profil-recherche li + li { margin-top:.5rem; }
-.profil-recherche a { color:#91caff; text-underline-offset:.18em; }
-@media (max-width: 860px) {
-  .profil-recherche { grid-template-columns:1fr; gap:1.3rem; }
-  .profil-recherche ul { padding-left:1rem; }
-}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-21QK0WEE32"></script>
@@ -338,18 +327,7 @@ footer {
 <!-- CONTENU PRINCIPAL -->
 <main>
 
-<section class="profil-recherche" aria-labelledby="profil-nom">
-  <div>
-    <h1 id="profil-nom">Jean-Michel Perez</h1>
-    <p>Professeur des universités en sciences de l’éducation et de la formation</p>
-    <p class="affiliation">Université de Lorraine · INSPÉ de Lorraine · Nancy<br>LISEC (RNSR 199713862K)</p>
-  </div>
-  <ul>
-    <li>Directeur du LISEC Lorraine (2018-2022)</li>
-    <li>Directeur du pôle scientifique Connaissance, Langage, Communication, Sociétés (CLCS), depuis 2022</li>
-    <li>Membre titulaire nommé du CNU, 70ᵉ section, depuis <a href="https://www.enseignementsup-recherche.gouv.fr/fr/bo/2026/Hebdo48/ESRH2631896A" aria-label="2026, arrêté de nomination au Bulletin officiel">2026</a></li>
-  </ul>
-</section>
+<script data-inline data-primary src="/profil-jmp.js"></script>
 
 <section id="genealogie" class="axe">
   <p class="axe-num">Micro-violences en éducation</p>
