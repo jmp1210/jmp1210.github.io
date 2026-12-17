@@ -23,7 +23,7 @@ html { scroll-behavior: smooth; font-size: 16px; }
 body { background: #0d1b2a; color: var(--blanc); font-family: 'EB Garamond', Georgia, serif; line-height: 1.6; overflow-x: hidden; }
 
 #bandeau {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  position: sticky; top: 0; left: 0; right: 0; z-index: 100;
   padding: 0.55rem 2rem;
   display: flex; justify-content: space-between; align-items: center;
   background: rgba(10,10,10,0.94); backdrop-filter: blur(12px);
@@ -83,6 +83,7 @@ footer a { color: var(--blanc); text-decoration: none; font-family: 'Inter', san
   .bandeau-nav { gap: 1rem; flex-wrap: wrap; justify-content: center; }
   .bandeau-id { text-align: center; }
 }
+@media all { .med-ouv {padding-top:1.5rem;} }
 </style>
 </head>
 <body>
@@ -102,6 +103,7 @@ footer a { color: var(--blanc); text-decoration: none; font-family: 'Inter', san
     <div class="bandeau-sous">Professeur des Universit&eacute;s &middot; Sciences de l'&eacute;ducation et de la formation &middot; Universit&eacute; de Lorraine</div>
   </div>
 </header>
+<script src="/profil-jmp.js"></script>
 
 <div class="med-ouv">
   <h1>&Eacute;ducation &agrave; l'heure de l'anthropoc&egrave;ne</h1>
