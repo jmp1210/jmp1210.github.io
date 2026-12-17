@@ -20,7 +20,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #04080f; color: var(--blanc); font-family: 'EB Garamond', serif; -webkit-font-smoothing: antialiased; }
 
-.bandeau { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(12,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(245,240,235,0.06); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 56px; }
+.bandeau { position: sticky; top: 0; left: 0; right: 0; z-index: 100; background: rgba(12,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(245,240,235,0.06); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 56px; }
 .bandeau nav { display: flex; gap: 1.8rem; }
 .bandeau nav a { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--blanc); text-decoration: none; transition: var(--transition); }
 .bandeau nav a:hover { color: var(--bleu-vif); }
@@ -83,6 +83,7 @@ footer a { color: var(--blanc); text-decoration: underline; }
 .retour-site a { font-family: 'Inter', sans-serif; font-size: 0.85rem; color: var(--blanc); text-decoration: underline; letter-spacing: 0.04em; }
 
 @media (max-width: 700px) { .profils-g { grid-template-columns: repeat(2, 1fr); } .bandeau { padding: 0 1rem; } .bandeau nav { gap: 1rem; } .bandeau-sous { display: none; } }
+@media all { #pilotage {padding-top:1.5rem;} }
 </style>
 </head>
 <body>
@@ -100,6 +101,7 @@ footer a { color: var(--blanc); text-decoration: underline; }
     <div class="bandeau-sous">Professeur des Universit&eacute;s &middot; Sciences de l'&eacute;ducation et de la formation &middot; Universit&eacute; de Lorraine</div>
   </div>
 </header>
+<script data-primary src="/profil-jmp.js"></script>
 
 <section id="pilotage">
   <div class="pilotage-h">Profils &amp; publications &mdash; Jean-Michel Perez</div>
