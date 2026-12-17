@@ -124,7 +124,7 @@ body { background: #0d1b2a; color: var(--blanc); font-family: 'EB Garamond', Geo
 
 /* BANDEAU */
 #bandeau {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  position: sticky; top: 0; left: 0; right: 0; z-index: 100;
   padding: 0.55rem 2rem;
   display: flex; justify-content: space-between; align-items: center;
   background: rgba(10,10,10,0.94); backdrop-filter: blur(12px);
@@ -274,6 +274,7 @@ footer {
   .actions-grid { flex-direction: column; }
   .action-btn { width: 100%; justify-content: center; }
 }
+@media all { #hero {padding-top:1.5rem;} }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-21QK0WEE32"></script>
@@ -303,6 +304,7 @@ footer {
     <div class="bandeau-sous">Professeur des Universit&eacute;s &middot; Sciences de l'&eacute;ducation et de la formation &middot; Universit&eacute; de Lorraine</div>
   </div>
 </header>
+<script src="/profil-jmp.js"></script>
 
 <!-- HÉRO -->
 <section id="hero">
