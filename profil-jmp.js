@@ -27,6 +27,7 @@
     <p class="affiliation">Université de Lorraine · INSPÉ de Lorraine · Nancy<br>LISEC (RNSR 199713862K)</p>
   </div>
   <ul>
+    <li>Président de l’association <a href="https://www.ophris.fr/?page_id=33">OPHRIS</a> depuis 2011</li>
     <li>Directeur du LISEC Lorraine (2018-2022)</li>
     <li>Directeur du pôle scientifique Connaissance, Langage, Communication, Sociétés (CLCS), depuis 2022</li>
     <li>Membre titulaire nommé du CNU, 70ᵉ section, depuis <a href="https://www.enseignementsup-recherche.gouv.fr/fr/bo/2026/Hebdo48/ESRH2631896A" aria-label="2026, arrêté de nomination au Bulletin officiel">2026</a></li>
