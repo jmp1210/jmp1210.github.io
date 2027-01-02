@@ -282,6 +282,9 @@ body { background: #0d1b2a; color: var(--blanc); font-family: 'EB Garamond', Geo
 .compteur-annee { font-family: 'Inter', sans-serif; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gris-clair); margin-bottom: 0.4rem; }
 .compteur-val { font-family: 'Inter', sans-serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 700; color: var(--rouge); line-height: 1; letter-spacing: -0.02em; }
 .compteur-val.bleu-c { color: var(--bleu-vif); }
+.compteur-val.orange-c { color: #f57c00; }
+.total-tete { margin: 0 0 1.6rem; }
+.total-tete .compteur-val { color: #f57c00; }
 .compteur-label { font-family: 'Inter', sans-serif; font-size: 0.85rem; color: var(--gris-clair); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.4rem; }
 .compteur-sep { font-family: 'Inter', sans-serif; font-size: 2rem; color: #fff; padding-top: 1.2rem; }
 .total-zone { text-align: center; margin: 0.5rem 0 2rem; }
@@ -760,23 +763,36 @@ body { background: #0d1b2a; color: var(--blanc); font-family: 'EB Garamond', Geo
     </a>
   </div>
 
+  <div class="total-zone total-tete">
+    <div class="compteur-annee">Total depuis le d&eacute;but</div>
+    <div class="compteur-val" id="c-total">-</div>
+    <div class="total-label">depuis mai 2024 &middot; enqu&ecirc;te permanente</div>
+  </div>
+
   <div class="compteurs-zone">
     <div class="compteur-bloc">
-      <div class="compteur-annee">2024-2025</div>
-      <div class="compteur-val" id="c2025">1 851</div>
+      <div class="compteur-annee">2024</div>
+      <div class="compteur-val bleu-c" id="c2024">910</div>
       <div class="compteur-label">t&eacute;moignages</div>
     </div>
     <div class="compteur-sep">+</div>
     <div class="compteur-bloc">
-      <div class="compteur-annee">Depuis jan. 2026</div>
-      <div class="compteur-val bleu-c" id="c2026">0</div>
-      <div class="compteur-label">nouveaux t&eacute;moignages</div>
+      <div class="compteur-annee">2025</div>
+      <div class="compteur-val bleu-c" id="c2025">941</div>
+      <div class="compteur-label">t&eacute;moignages</div>
     </div>
-  </div>
-
-  <div class="total-zone">
-    <div class="total-val">Total depuis le d&eacute;but&nbsp;: <span id="c-total">1 851</span></div>
-    <div class="total-label">depuis mai 2024 &middot; enqu&ecirc;te permanente</div>
+    <div class="compteur-sep">+</div>
+    <div class="compteur-bloc">
+      <div class="compteur-annee">2026</div>
+      <div class="compteur-val bleu-c" id="c2026">972</div>
+      <div class="compteur-label">t&eacute;moignages</div>
+    </div>
+    <div class="compteur-sep">+</div>
+    <div class="compteur-bloc">
+      <div class="compteur-annee">2027</div>
+      <div class="compteur-val bleu-c" id="c2027">-</div>
+      <div class="compteur-label">en cours</div>
+    </div>
   </div>
 
   <div class="cta-groupe">
@@ -1329,39 +1345,44 @@ function animCount(el, cible, dur) {
   requestAnimationFrame(step);
 }
 
-// ── Compteur 2026 via GAS - fetch immédiat, animation coordonnée ──
-let gasCount2026 = null;
-let anim2026Done = false;
-let rouge2025Done = false;
-function triggerAnim2026() {
-  if (!anim2026Done && gasCount2026 !== null && rouge2025Done) {
-    anim2026Done = true;
-    animCount(document.getElementById('c2026'), gasCount2026, 1800);
-    animCount(document.getElementById('c-total'), 1851 + gasCount2026, 2000);
+// ── Compteurs par année : 2024, 2025, 2026 fixes ; 2027 vivant ──
+// counter.json cumule depuis janvier 2026 (708 + 2 par réponse, registre du serveur) : 2027 = count - 972
+const FIXES = { c2024: 910, c2025: 941, c2026: 972 };
+const BASE_2027 = 972;                 // compte arrêté au 31/12/2026
+const TOTAL_FIXE = 910 + 941 + 972;    // 2 823 ; 2024 + 2025 = 1 851
+let count2027 = null, fixesDone = false, anim2027Done = false;
+function triggerAnim2027() {
+  if (!anim2027Done && count2027 !== null && fixesDone) {
+    anim2027Done = true;
+    animCount(document.getElementById('c2027'), count2027, 1800);
+    animCount(document.getElementById('c-total'), TOTAL_FIXE + count2027, 2000);
   }
 }
-async function fetch2026() {
+async function fetch2027() {
   try {
     const r = await fetch('counter.json?t=' + Date.now());
     const d = await r.json();
-    if (d.count !== undefined) { gasCount2026 = d.count; triggerAnim2026(); }
+    if (typeof d.count === 'number') {
+      count2027 = Math.max(0, d.count - BASE_2027);
+      if (anim2027Done) {   // relectures suivantes : mise à jour sans animation
+        document.getElementById('c2027').textContent = count2027.toLocaleString('fr-FR');
+        document.getElementById('c-total').textContent = (TOTAL_FIXE + count2027).toLocaleString('fr-FR');
+      }
+      triggerAnim2027();
+    }   // compteur illisible : 2027 et le total gardent leur tiret
   } catch(e) {}
 }
-fetch2026();
-setInterval(fetch2026, 60000);
-
-// ── Compteur 2025 animé ──
-const c2025el = document.getElementById('c2025');
-let done2025 = false;
-const obs2025 = new IntersectionObserver(entries => {
-  if (entries[0].isIntersecting && !done2025) {
-    done2025 = true;
-    animCount(c2025el, 1851, 2000);
-    // Bleu démarre après la fin de l'animation rouge (2s) + 0.5s de pause
-    setTimeout(function() { rouge2025Done = true; triggerAnim2026(); }, 2500);
+fetch2027();
+setInterval(fetch2027, 60000);
+let doneFixes = false;
+const obsFixes = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !doneFixes) {
+    doneFixes = true;
+    for (const id in FIXES) animCount(document.getElementById(id), FIXES[id], 2000);
+    setTimeout(function() { fixesDone = true; triggerAnim2027(); }, 2500);
   }
 }, { threshold: 0.5 });
-obs2025.observe(c2025el);
+obsFixes.observe(document.getElementById('c2024'));
 
 // ── Questions (toutes visibles, déverrouillage après les 3) ──
 var qAnswered = 0;
